@@ -259,14 +259,9 @@ with lib;
 
     boot.kernelPatches = mkIf (!cfg.useGenericKernel) [
       {
-        name = "avf-ballon";
-        patch = "${base}/build/debian/kernel/patches/avf/arm64-balloon.patch";
-        ${
-          if lib.versionAtLeast lib.trivial.release "25.05" then
-            "structuredExtraConfig"
-          else
-            "extraStructuredConfig"
-        } =
+        name = "avf-balloon";
+        patch = ./patches/arm64-balloon.patch;
+        structuredExtraConfig =
           with lib.kernel; {
             SND_VIRTIO = module;
             SND = yes;
@@ -276,12 +271,7 @@ with lib;
       {
         name = "avf-cpufreq";
         patch = "${base}/build/debian/kernel/patches/avf/virtual-cpufreq.patch";
-        ${
-          if lib.versionAtLeast lib.trivial.release "25.05" then
-            "structuredExtraConfig"
-          else
-            "extraStructuredConfig"
-        } =
+        structuredExtraConfig =
           with lib.kernel; {
             CPU_FREQ = yes;
             IKCONFIG = yes;
